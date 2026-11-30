@@ -1,1 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Second Life — Gold Panel</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        :root { --bg: #08080a; --card: rgba(20,18,14,0.9); --gold-light: #ffe57f; --gold: #f5b82e; --border: rgba(245,184,46,0.3); }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
+        body { background: var(--bg); color: #fff; padding: 14px; padding-bottom: 40px; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); } }
+        .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); animation: pulse 3s infinite; }
+        .banner { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--border); min-height: 155px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 16px; background: #14110b; }
+        .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.48; }
+        .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, #08080a 95%); }
+        .z2 { position: relative; z-index: 2; }
+        .pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(0,0,0,0.7); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; color: var(--gold-light); margin-bottom: 8px; }
+        h1 { font-size: 22px; font-weight: 900; color: var(--gold-light); }
+        .sec { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--gold-light); text-transform: uppercase; margin: 16px 0 8px 6px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .card, .box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 14px; }
+        .box { margin-bottom: 10px; }
+        .title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+        .sub { font-size: 11px; color: #9e9689; margin-bottom: 12px; }
+        .btn { width: 100%; padding: 10px; border: none; border-radius: 999px; font-weight: 800; font-size: 12px; color: #140e00; background: linear-gradient(135deg, #ffe57f, #f5b82e); cursor: pointer; }
+        .btn-o { width: 100%; padding: 9px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(245,184,46,0.1); color: var(--gold-light); font-weight: 700; font-size: 12px; cursor: pointer; }
+        .btn-r { width: 100%; padding: 10px; border: none; border-radius: 999px; font-weight: 800; font-size: 12px; color: #fff; background: #e02840; cursor: pointer; }
+        .row { display: flex; gap: 8px; margin-top: 8px; }
+        input { flex: 1; min-width: 0; background: #08080a; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; color: #fff; font-size: 13px; outline: none; }
+        .w-auto { width: auto; padding: 9px 16px; }
+        #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--gold-light); color: #000; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 13px; display: none; z-index: 99; }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <img src="https://unsplash.com">
+        <div class="overlay"></div>
+        <div class="z2">
+            <div class="pill"><span class="dot"></span> SECOND LIFE • LIVE RADAR</div>
+            <h1>ПАНЕЛЬ УПРАВЛЕНИЯ</h1>
+        </div>
+    </div>
 
+    <div class="sec"><span class="dot"></span> Поиск по базе</div>
+    <div class="box">
+        <div class="title">🗂 Досье игрока</div>
+        <div class="row"><input id="pq" placeholder="ID или ник..."><button class="btn w-auto" onclick="go('/player '+val('pq'))">Найти</button></div>
+    </div>
+    <div class="box">
+        <div class="title">🏰 Поиск клана</div>
+        <div
+
+
+lass="row"><input id="cq" placeholder="Название..."><button class="btn w-auto" onclick="go(val('cq')?'/clan '+val('cq'):'/clan')">Найти</button><button class="btn-o w-auto" onclick="go('/clan')">Все</button></div>
+    </div>
+
+    <div class="sec"><span class="dot"></span> Игроки и Аналитика</div>
+    <div class="grid">
+        <div class="card"><div class="title">👥 Игроки</div><div class="sub">Онлайн, скрины, досье</div><button class="btn" onclick="go('/online')">Открыть</button></div>
+        <div class="card"><div class="title">📊 Статистика</div><div class="sub">Пик 24ч, рекорд, FPS</div><button class="btn-o" onclick="go('/stats')">Показать</button></div>
+        <div class="card"><div class="title">📈 График</div><div class="sub">Онлайн по часам</div><button class="btn-o" onclick="go('/graph')">Смотреть</button></div>
+        <div class="card"><div class="title">🏎 Топ скорости</div><div class="sub">Рекорды и авто</div><button class="btn-o" onclick="go('/speedtop')">Смотреть</button></div>
+    </div>
+
+    <div class="sec"><span class="dot"></span> Камеры и Слежка</div>
+    <div class="grid">
+        <div class="card"><div class="title">📹 Улица</div><div class="sub">Главная точка карты</div><button class="btn" onclick="go('/cam')">Снять</button></div>
+        <div class="card"><div class="title">📷 Фото всех</div><div class="sub">Все игроки онлайн</div><button class="btn-o" onclick="go('/screenall')">Снять</button></div>
+    </div>
+    <div class="box" style="margin-top:10px;">
+        <div class="title">🎯 Камера по ID</div>
+        <div class="row">
+            <input type="number" id="tid" value="1" style="max-width:70px;text-align:center;">
+            <button class="btn-o w-auto" onclick="go('/screen '+val('tid'))">📸 Скрин</button>
+            <button class="btn w-auto" onclick="go('/cam360 '+val('tid'))">🚁 360°</button>
+            <button class="btn-o w-auto" onclick="go('/watch '+val('tid'))">👁 Стрим</button>
+        </div>
+    </div>
+
+    <div class="sec"><span class="dot"></span> Управление</div>
+    <div class="grid">
+        <div class="card"><div class="title">🔨 Баны</div><div class="sub">Список и разбан</div><button class="btn-r" onclick="go('/banlist')">Открыть</button></div>
+        <div class="card"><div class="title">⏹ Стоп слежка</div><div class="sub">Остановить стрим</div><button class="btn-o" onclick="go('/stopwatch')">Стоп</button></div>
+    </div>
+    <div class="box" style="margin-top:10px;">
+        <div class="title">📢 Сообщение в чат</div>
+        <div class="row"><input id="say" placeholder="Текст..."><button class="btn w-auto" onclick="go('/say '+val('say'));document.getElementById('say').value=''">В чат</button></div>
+    </div>
+
+    <div id="toast"></div>
+    <script>
+        const tg = window.Telegram.WebApp; tg.expand();
+        const p = new URLSearchParams(window.location.search);
+        const TOKEN = p.get('t') || '';
+        const CHAT = p.get('c') || '';
+        const val = id => document.getElementById(id).value.trim();
+        function toast(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(()=>t.style.display='none', 2000); }
+        function go(cmd) {
+            if(!TOKEN || !CHAT) return toast('⚠️ Нет токена в ссылке!');
+            fetch('https://' + `api.telegram.org/bot${TOKEN}/sendMessage`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({chat_id: CHAT, text: cmd}) })
+            .then(()=>toast('✨ Отправлено: '+cmd)).catch(()=>toast('❌ Ошибка сети'));
+        }
+    </script>
+</body>
+</html> c
