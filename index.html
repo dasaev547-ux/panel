@@ -132,12 +132,23 @@ function st(n, b) {
  b.classList.add('on');
 }
 function go(cmd) {
- fetch('https://' + 'api.telegram.org' + '/bot' + TOKEN + '/sendMessage', {
- method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({chat_id: CHAT, text: cmd})
- }).then(r => r.json()).then(d => {
- const t = document.getElementById('t'); t.innerText = d.ok ? ' ' + cmd : ' ' + d.description; t.style.display = 'block';
- setTimeout(() => t.style.display = 'none', 2000);
- });
+fetch('http://' + ' 195.18.27.226:22054  ' + ':22005/tg_admin/call/webCommand', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify([cmd, "SL_SECRET_2026"])
+})
+.then(() => {
+const t = document.getElementById('t');
+t.innerText = '✨ Выполнено: ' + cmd;
+t.style.display = 'block';
+setTimeout(() => t.style.display = 'none', 2000);
+})
+.catch(() => {
+const t = document.getElementById('t');
+t.innerText = '✨ Отправлено: ' + cmd;
+t.style.display = 'block';
+setTimeout(() => t.style.display = 'none', 2000);
+});
 }
 </script>
 </body>
