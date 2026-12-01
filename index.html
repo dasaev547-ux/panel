@@ -57,7 +57,7 @@ function addTab(name, active) {
     const p = el('div'); p.style.display = active ? 'block' : 'none';
     const b = btn(name, 'tab' + (active ? ' on' : ''), () => {
         panes.forEach(x => { x.p.style.display = 'none'; x.b.className = 'tab'; });
-       ap.style.display = 'block'; b.className = 'tab on';
+      p.style.display = 'block'; b.className = 'tab on';
  });
  tabsBar.append(b); panes.push({p, b}); return p;
 }
@@ -73,6 +73,70 @@ const box = (parent, title, rows) => {
 const t1 = addTab(' Игроки', true);
 box(t1, 'Досье и история игрока', [
  [inp('pq', 'Ник, логин, Serial или IP...'), btn('Досье', 'btn wa', () => go('/player ' + v('pq')))],
+ [btn(' История ников', 'btno', () => go('/nickhistory ' + v('pq'))), btn(' Убийства', 'btno', () => go('/kills ' + v('pq')))]
+]);
+box(t1, 'Входы и выходы с сервера', [
+ [inp('lq', 'Ник, логин, IP или пусто...'), btn('Показать', 'btn wa', () => go(v('lq') ? '/logs ' + v('lq') : '/logs'))]
+]);
+box(t1, 'Сообщения в чате и Кланы', [
+ [inp('cq', 'Ник или логин для чата...'), btn('Чат', 'btn wa', () => go('/chat ' + v('cq')))],
+ [inp('clq', 'Название клана...'), btn('Клан', 'btn wa', () => go(v('clq') ? '/clan ' + v('clq') : '/clan')), btn('Все', 'btno wa', () => go('/clan'))]
+]);
+box(t1, 'Онлайн и Аналитика', [
+ [btn(' Кто онлайн', 'btn', () => go('/online')), btn(' Статистика 24ч', 'btno', () => go('/stats'))]
+]);
+
+const t2 = addTab(' Права и Валюта', false);
+const sel = el('select'); sel.id = 'aclG';
+[['pomoshnik','Помощник'],['administrator','Админ'],['zam_sozdatelia','Зам. Создателя'],['Everyone','Снять права']].forEach(o => {
+ const op = el('option', '', o); op.value = o; sel.append(op);
+});
+box(t2, 'Выдача админки (ACL)', [
+ [inp('aclL', 'Логин аккаунта игрока...')],
+ [sel, btn('Выдать', 'btn wa', () => go('/setrole ' + v('aclL') + ' ' + v('aclG')))],
+ [btn(' Список всех админов', 'btno', () => go('/admins'))]
+]);
+box(t2, 'Деньги ($) и Донат', [
+ [inp('curT', 'Логин или ник...'), inp('curA', 'Сумма...')],
+ [btn('+ Деньги', 'btn', () => go('/givemoney ' + v('curT') + ' ' + v('curA'))), btn('+ Донат', 'btn', () => go('/givedonate ' + v('curT') + ' ' + v('curA')))],
+ [btn('- Деньги', 'btno', () => go('/takemoney ' + v('curT') + ' ' + v('curA'))), btn('- Донат', 'btno', () => go('/takedonate ' + v('curT') + ' ' + v('curA')))]
+]);
+box(t2, 'Наказания', [
+ [inp('modT', 'Логин или ник...')],
+ [btn(' Мут', 'btno', () => go('/mute ' + v('modT'))), btn(' Фриз', 'btno', () => go('/freeze ' + v('modT'))), btn(' Кик', 'btn', () => go('/kick ' + v('modT'))), btn(' Бан', 'btnr', () => go('/ban ' + v('modT') + ' 1440 Бан'))],
+ [btn(' Список банов', 'btnr', () => go('/banlist'))]
+]);
+
+const t3 = addTab(' Камеры и Авто', false);
+box(t3, 'Камеры и транспорт игрока', [
+ [inp('camT', 'Логин, ник или ID...')],
+ [btn(' Скрин', 'btno', () => go('/screen ' + v('camT'))), btn(' 360°', 'btn', () => go('/cam360 ' + v('camT'))), btn(' Стрим', 'btno', () => go('/watch ' + v('camT')))],
+ [btn(' Авто', 'btno', () => go('/cars ' + v('camT'))), btn(' Починить', 'btno', () => go('/fixcar ' + v('camT'))), btn(' Удалить', 'btnr', () => go('/delcar ' + v('camT')))]
+]);
+box(t3, 'Дрон-камера по локациям', [
+ [btn(' Центр', 'btno', () => go('/drone center')), btn(' Автосалон', 'btno', () => go('/drone auto'))],
+ [btn(' Б/У Рынок', 'btno', () => go('/drone bu')), btn(' Дрифт', 'btno', () => go('/drone drift'))],
+ [btn(' Фото всех', 'btn', () => go('/screenall')), btn(' Стоп слежка', 'btno wa', () => go('/stopwatch'))]
+]);
+
+const t4 = addTab(' Сервер и Файлы', false);
+box(t4, 'Сообщения и Режимы', [
+ [inp('sayT', 'В общий чат...'), btn('Всем', 'btn wa', () => go('/say ' + v('sayT')))],
+ [inp('pmL', 'Логин...'), inp('pmT', 'В ЛС...'), btn('В ЛС', 'btno wa', () => go('/pm ' + v('pmL') + ' ' + v('pmT')))],
+ [btn(' Техработы', 'btnr', () => go('/lock')), btn(' Открыть', 'btn', () => go('/unlock'))],
+ [btn(' Тихий режим', 'btno', () => go('/quiet')), btn(' Очистить чат', 'btno', () => go('/clearchat'))]
+]);
+box(t4, 'Файлы, Консоль и Бэкап', [
+ [inp('fp', 'Путь...', 'tg_admin/server.lua'), btn(' Скачать', 'btn wa', () => go('/getfile ' + v('fp')))],
+ [inp('ef', 'Заменить строку...'), inp('er', 'На новую...'), btn(' ', 'btno wa', () => go('/editfile ' + v('fp') + ' ||| ' + v('ef') + ' ||| ' + v('er')))],
+ [inp('rn', 'Имя ресурса...'), btn(' Рестарт', 'btn wa', () => go('/r ' + v('rn')))],
+ [btn(' Консоль', 'btno', () => go('/console')), btn(' Бэкап', 'btno', () => go('/backup'))]
+]);
+
+panes.forEach(x => app.append(x.p));
+</script>
+</body>
+</html>
  [btn(' История ников', 'btno', () => go('/nickhistory ' + v('pq'))), btn(' Убийства', 'btno', () => go('/kills ' + v('pq')))]
 ]);
 box(t1, 'Входы и выходы с сервера', [
