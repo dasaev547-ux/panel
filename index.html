@@ -24,10 +24,13 @@ input,select{flex:1;min-width:0;background:#070709;border:1px solid rgba(245,184
 .btnr{flex:1;padding:11px 14px;border:none;border-radius:999px;font-weight:800;font-size:12px;color:#fff;background:#d92338;cursor:pointer}
 .wa{flex:none;width:auto;padding:10px 16px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ffe885;color:#000;font-weight:800;padding:10px 22px;border-radius:999px;font-size:13px;display:none;z-index:99}
+</style>
+</head>
+<body>
 <div id="app"></div>
 <div id="toast"></div>
 <script>
-const TOKEN = "9064589980:AAH4n1s070Apo8Ia1_Kqglx6gSkel3a7xS8";
+const SENDER_TOKEN = "9049125071:AAHbeNBHBrzfJhXLHM2ZJhGtsHzpTVVaWI4";
 const CHAT = "-5236598269";
 
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.innerText = txt; return e; };
@@ -37,9 +40,9 @@ const v = id => document.getElementById(id).value.trim();
 
 function toast(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
 function go(cmd) {
-    fetch('https://' + 'api.telegram.org' + '/bot' + TOKEN + '/sendMessage', {
+    fetch('https://' + 'api.telegram.org' + '/bot' + SENDER_TOKEN + '/sendMessage', {
         method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({chat_id: CHAT, text: cmd})
-    }).then(r => r.json()).then(d => toast(d.ok ? '✨ ' + cmd : '⚠️ ' + d.description)).catch(() => toast('❌ Ошибка'));
+    }).then(r => r.json()).then(d => toast(d.ok ? '✨ Отправлено: ' + cmd : '⚠️ ' + d.description)).catch(() => toast('❌ Ошибка'));
 }
 
 const app = document.getElementById('app');
@@ -54,144 +57,85 @@ function addTab(name, active) {
     const p = el('div'); p.style.display = active ? 'block' : 'none';
     const b = btn(name, 'tab' + (active ? ' on' : ''), () => {
         panes.forEach(x => { x.p.style.display = 'none'; x.b.className = 'tab'; });
-      p.style.display = 'block'; b.className = 'tab on';
- });
- tabsBar.append(b); panes.push({p, b}); return p;
+
+
+p.style.display = 'block'; b.className = 'tab on';
+    });
+    tabsBar.append(b); panes.push({p, b}); return p;
 }
 app.append(tabsBar);
 
 const box = (parent, title, rows) => {
- const b = el('div', 'box');
- const t = el('div', 'ttl'); t.append(el('span', 'dot'), title); b.append(t);
- rows.forEach(items => { const r = el('div', 'row'); items.forEach(x => r.append(x)); b.append(r); });
- parent.append(b);
+    const b = el('div', 'box');
+    const t = el('div', 'ttl'); t.append(el('span', 'dot'), title); b.append(t);
+    rows.forEach(items => { const r = el('div', 'row'); items.forEach(x => r.append(x)); b.append(r); });
+    parent.append(b);
 };
 
-const t1 = addTab(' Игроки', true);
+const t1 = addTab('👤 Игроки', true);
 box(t1, 'Досье и история игрока', [
- [inp('pq', 'Ник, логин, Serial или IP...'), btn('Досье', 'btn wa', () => go('/player ' + v('pq')))],
- [btn(' История ников', 'btno', () => go('/nickhistory ' + v('pq'))), btn(' Убийства', 'btno', () => go('/kills ' + v('pq')))]
+    [inp('pq', 'Ник, логин, Serial или IP...'), btn('Досье', 'btn wa', () => go('/player ' + v('pq')))],
+    [btn('📝 История ников', 'btno', () => go('/nickhistory ' + v('pq'))), btn('🔫 Убийства', 'btno', () => go('/kills ' + v('pq')))]
 ]);
 box(t1, 'Входы и выходы с сервера', [
- [inp('lq', 'Ник, логин, IP или пусто...'), btn('Показать', 'btn wa', () => go(v('lq') ? '/logs ' + v('lq') : '/logs'))]
+    [inp('lq', 'Ник, логин, IP или пусто...'), btn('Показать', 'btn wa', () => go(v('lq') ? '/logs ' + v('lq') : '/logs'))]
 ]);
 box(t1, 'Сообщения в чате и Кланы', [
- [inp('cq', 'Ник или логин для чата...'), btn('Чат', 'btn wa', () => go('/chat ' + v('cq')))],
- [inp('clq', 'Название клана...'), btn('Клан', 'btn wa', () => go(v('clq') ? '/clan ' + v('clq') : '/clan')), btn('Все', 'btno wa', () => go('/clan'))]
+    [inp('cq', 'Ник или логин для чата...'), btn('Чат', 'btn wa', () => go('/chat ' + v('cq')))],
+    [inp('clq', 'Название клана...'), btn('Клан', 'btn wa', () => go(v('clq') ? '/clan ' + v('clq') : '/clan')), btn('Все', 'btno wa', () => go('/clan'))]
 ]);
 box(t1, 'Онлайн и Аналитика', [
- [btn(' Кто онлайн', 'btn', () => go('/online')), btn(' Статистика 24ч', 'btno', () => go('/stats'))]
+    [btn('👥 Кто онлайн', 'btn', () => go('/online')), btn('📊 Статистика 24ч', 'btno', () => go('/stats'))]
 ]);
 
-const t2 = addTab(' Права и Валюта', false);
+const t2 = addTab('👑 Права и Валюта', false);
 const sel = el('select'); sel.id = 'aclG';
 [['pomoshnik','Помощник'],['administrator','Админ'],['zam_sozdatelia','Зам. Создателя'],['Everyone','Снять права']].forEach(o => {
- const op = el('option', '', o); op.value = o; sel.append(op);
+    const op = el('option', '', o); op.value = o; sel.append(op);
 });
 box(t2, 'Выдача админки (ACL)', [
- [inp('aclL', 'Логин аккаунта игрока...')],
- [sel, btn('Выдать', 'btn wa', () => go('/setrole ' + v('aclL') + ' ' + v('aclG')))],
- [btn(' Список всех админов', 'btno', () => go('/admins'))]
+    [inp('aclL', 'Логин аккаунта игрока...')],
+    [sel, btn('Выдать', 'btn wa', () => go('/setrole ' + v('aclL') + ' ' + v('aclG')))],
+    [btn('🛡 Список всех админов', 'btno', () => go('/admins'))]
 ]);
 box(t2, 'Деньги ($) и Донат', [
- [inp('curT', 'Логин или ник...'), inp('curA', 'Сумма...')],
- [btn('+ Деньги', 'btn', () => go('/givemoney ' + v('curT') + ' ' + v('curA'))), btn('+ Донат', 'btn', () => go('/givedonate ' + v('curT') + ' ' + v('curA')))],
- [btn('- Деньги', 'btno', () => go('/takemoney ' + v('curT') + ' ' + v('curA'))), btn('- Донат', 'btno', () => go('/takedonate ' + v('curT') + ' ' + v('curA')))]
+    [inp('curT', 'Логин или ник...'), inp('curA', 'Сумма...')],
+    [btn('+ Деньги', 'btn', () => go('/givemoney ' + v('curT') + ' ' + v('curA'))), btn('+ Донат', 'btn', () => go('/givedonate ' + v('curT') + ' ' + v('curA')))],
+    [btn('- Деньги', 'btno', () => go('/takemoney ' + v('curT') + ' ' + v('curA'))), btn('- Донат', 'btno', () => go('/takedonate ' + v('curT') + ' ' + v('curA')))]
 ]);
 box(t2, 'Наказания', [
- [inp('modT', 'Логин или ник...')],
- [btn(' Мут', 'btno', () => go('/mute ' + v('modT'))), btn(' Фриз', 'btno', () => go('/freeze ' + v('modT'))), btn(' Кик', 'btn', () => go('/kick ' + v('modT'))), btn(' Бан', 'btnr', () => go('/ban ' + v('modT') + ' 1440 Бан'))],
- [btn(' Список банов', 'btnr', () => go('/banlist'))]
+    [inp('modT', 'Логин или ник...')],
+    [btn('🔇 Мут', 'btno', () => go('/mute ' + v('modT'))), btn('❄️ Фриз', 'btno', () => go('/freeze ' + v('modT'))), btn('👢 Кик', 'btn', () => go('/kick ' + v('modT'))), btn('🔨 Бан', 'btnr', () => go('/ban ' + v('modT') + ' 1440 Бан'))],
+    [btn('🔨 Список банов', 'btnr', () => go('/banlist'))]
 ]);
 
-const t3 = addTab(' Камеры и Авто', false);
+const t3 = addTab('📸 Камеры и Авто', false);
 box(t3, 'Камеры и транспорт игрока', [
- [inp('camT', 'Логин, ник или ID...')],
- [btn(' Скрин', 'btno', () => go('/screen ' + v('camT'))), btn(' 360°', 'btn', () => go('/cam360 ' + v('camT'))), btn(' Стрим', 'btno', () => go('/watch ' + v('camT')))],
- [btn(' Авто', 'btno', () => go('/cars ' + v('camT'))), btn(' Починить', 'btno', () => go('/fixcar ' + v('camT'))), btn(' Удалить', 'btnr', () => go('/delcar ' + v('camT')))]
+    [inp('camT', 'Логин, ник или ID...')],
+    [btn('📸 Скрин', 'btno', () => go('/screen ' + v('camT'))), btn('🚁 360°', 'btn', () => go('/cam360 ' + v('camT'))), btn('👁 Стрим', 'btno', () => go('/watch ' + v('camT')))],
+    [btn('🚘 Авто', 'btno', () => go('/cars ' + v('camT'))), btn('🔧 Починить', 'btno', () => go('/fixcar ' + v('camT'))), btn('💥 Удалить', 'btnr', () => go('/delcar ' + v('camT')))]
 ]);
 box(t3, 'Дрон-камера по локациям', [
- [btn(' Центр', 'btno', () => go('/drone center')), btn(' Автосалон', 'btno', () => go('/drone auto'))],
- [btn(' Б/У Рынок', 'btno', () => go('/drone bu')), btn(' Дрифт', 'btno', () => go('/drone drift'))],
- [btn(' Фото всех', 'btn', () => go('/screenall')), btn(' Стоп слежка', 'btno wa', () => go('/stopwatch'))]
+    [btn('🏛 Центр', 'btno', () => go('/drone center')), btn('🏎 Автосалон', 'btno', () => go('/drone auto'))],
+    [btn('🏪 Б/У Рынок', 'btno', () => go('/drone bu')), btn('🏁 Дрифт', 'btno', () => go('/drone drift'))],
+    [btn('📷 Фото всех', 'btn', () => go('/screenall')), btn('⏹ Стоп слежка', 'btno wa', () => go('/stopwatch'))]
 ]);
 
-const t4 = addTab(' Сервер и Файлы', false);
+const t4 = addTab('⚙️ Сервер и Файлы', false);
 box(t4, 'Сообщения и Режимы', [
- [inp('sayT', 'В общий чат...'), btn('Всем', 'btn wa', () => go('/say ' + v('sayT')))],
- [inp('pmL', 'Логин...'), inp('pmT', 'В ЛС...'), btn('В ЛС', 'btno wa', () => go('/pm ' + v('pmL') + ' ' + v('pmT')))],
- [btn(' Техработы', 'btnr', () => go('/lock')), btn(' Открыть', 'btn', () => go('/unlock'))],
- [btn(' Тихий режим', 'btno', () => go('/quiet')), btn(' Очистить чат', 'btno', () => go('/clearchat'))]
+    [inp('sayT', 'В общий чат...'), btn('Всем', 'btn wa', () => go('/say ' + v('sayT')))],
+    [inp('pmL', 'Логин...'), inp('pmT', 'В ЛС...'), btn('В ЛС', 'btno wa', () => go('/pm ' + v('pmL') + ' ' + v('pmT')))],
+    [btn('🚧 Техработы', 'btnr', () => go('/lock')), btn('🟢 Открыть', 'btn', () => go('/unlock'))],
+    [btn('🌙 Тихий режим', 'btno', () => go('/quiet')), btn('🧹 Очистить чат', 'btno', () => go('/clearchat'))]
 ]);
 box(t4, 'Файлы, Консоль и Бэкап', [
- [inp('fp', 'Путь...', 'tg_admin/server.lua'), btn(' Скачать', 'btn wa', () => go('/getfile ' + v('fp')))],
- [inp('ef', 'Заменить строку...'), inp('er', 'На новую...'), btn(' ', 'btno wa', () => go('/editfile ' + v('fp') + ' ||| ' + v('ef') + ' ||| ' + v('er')))],
- [inp('rn', 'Имя ресурса...'), btn(' Рестарт', 'btn wa', () => go('/r ' + v('rn')))],
- [btn(' Консоль', 'btno', () => go('/console')), btn(' Бэкап', 'btno', () => go('/backup'))]
-]);
+    [inp('fp', 'Путь...', 'tg_a
 
-panes.forEach(x => app.append(x.p));
-</script>
-</body>
-</html>
- [btn(' История ников', 'btno', () => go('/nickhistory ' + v('pq'))), btn(' Убийства', 'btno', () => go('/kills ' + v('pq')))]
-]);
-box(t1, 'Входы и выходы с сервера', [
- [inp('lq', 'Ник, логин, IP или пусто...'), btn('Показать', 'btn wa', () => go(v('lq') ? '/logs ' + v('lq') : '/logs'))]
-]);
-box(t1, 'Сообщения в чате и Кланы', [
- [inp('cq', 'Ник или логин для чата...'), btn('Чат', 'btn wa', () => go('/chat ' + v('cq')))],
- [inp('clq', 'Название клана...'), btn('Клан', 'btn wa', () => go(v('clq') ? '/clan ' + v('clq') : '/clan')), btn('Все', 'btno wa', () => go('/clan'))]
-]);
-box(t1, 'Онлайн и Аналитика', [
- [btn(' Кто онлайн', 'btn', () => go('/online')), btn(' Статистика 24ч', 'btno', () => go('/stats'))]
-]);
 
-const t2 = addTab(' Права и Валюта', false);
-const sel = el('select'); sel.id = 'aclG';
-[['pomoshnik','Помощник'],['administrator','Админ'],['zam_sozdatelia','Зам. Создателя'],['Everyone','Снять права']].forEach(o => {
- const op = el('option', '', o[1]); op.value = o[0]; sel.append(op);
-});
-box(t2, 'Выдача админки (ACL)', [
- [inp('aclL', 'Логин аккаунта игрока...')],
- [sel, btn('Выдать', 'btn wa', () => go('/setrole ' + v('aclL') + ' ' + v('aclG')))],
- [btn(' Список всех админов', 'btno', () => go('/admins'))]
-]);
-box(t2, 'Деньги ($) и Донат', [
- [inp('curT', 'Логин или ник...'), inp('curA', 'Сумма...')],
- [btn('+ Деньги', 'btn', () => go('/givemoney ' + v('curT') + ' ' + v('curA'))), btn('+ Донат', 'btn', () => go('/givedonate ' + v('curT') + ' ' + v('curA')))],
- [btn('- Деньги', 'btno', () => go('/takemoney ' + v('curT') + ' ' + v('curA'))), btn('- Донат', 'btno', () => go('/takedonate ' + v('curT') + ' ' + v('curA')))]
-]);
-box(t2, 'Наказания', [
- [inp('modT', 'Логин или ник...')],
- [btn(' Мут', 'btno', () => go('/mute ' + v('modT'))), btn(' Фриз', 'btno', () => go('/freeze ' + v('modT'))), btn(' Кик', 'btn', () => go('/kick ' + v('modT'))), btn(' Бан', 'btnr', () => go('/ban ' + v('modT') + ' 1440 Бан'))],
- [btn(' Список банов', 'btnr', () => go('/banlist'))]
-]);
-
-const t3 = addTab(' Камеры и Авто', false);
-box(t3, 'Камеры и транспорт игрока', [
- [inp('camT', 'Логин, ник или ID...')],
- [btn(' Скрин', 'btno', () => go('/screen ' + v('camT'))), btn(' 360°', 'btn', () => go('/cam360 ' + v('camT'))), btn(' Стрим', 'btno', () => go('/watch ' + v('camT')))],
- [btn(' Авто', 'btno', () => go('/cars ' + v('camT'))), btn(' Починить', 'btno', () => go('/fixcar ' + v('camT'))), btn(' Удалить', 'btnr', () => go('/delcar ' + v('camT')))]
-]);
-box(t3, 'Дрон-камера по локациям', [
- [btn(' Центр', 'btno', () => go('/drone center')), btn(' Автосалон', 'btno', () => go('/drone auto'))],
- [btn(' Б/У Рынок', 'btno', () => go('/drone bu')), btn(' Дрифт', 'btno', () => go('/drone drift'))],
- [btn(' Фото всех', 'btn', () => go('/screenall')), btn(' Стоп слежка', 'btno wa', () => go('/stopwatch'))]
-]);
-
-const t4 = addTab(' Сервер и Файлы', false);
-box(t4, 'Сообщения и Режимы', [
- [inp('sayT', 'В общий чат...'), btn('Всем', 'btn wa', () => go('/say ' + v('sayT')))],
- [inp('pmL', 'Логин...'), inp('pmT', 'В ЛС...'), btn('В ЛС', 'btno wa', () => go('/pm ' + v('pmL') + ' ' + v('pmT')))],
- [btn(' Техработы', 'btnr', () => go('/lock')), btn(' Открыть', 'btn', () => go('/unlock'))],
- [btn(' Тихий режим', 'btno', () => go('/quiet')), btn(' Очистить чат', 'btno', () => go('/clearchat'))]
-]);
-box(t4, 'Файлы, Консоль и Бэкап', [
- [inp('fp', 'Путь...', 'tg_admin/server.lua'), btn(' Скачать', 'btn wa', () => go('/getfile ' + v('fp')))],
- [inp('ef', 'Заменить строку...'), inp('er', 'На новую...'), btn(' ', 'btno wa', () => go('/editfile ' + v('fp') + ' ||| ' + v('ef') + ' ||| ' + v('er')))],
- [inp('rn', 'Имя ресурса...'), btn(' Рестарт', 'btn wa', () => go('/r ' + v('rn')))],
- [btn(' Консоль', 'btno', () => go('/console')), btn(' Бэкап', 'btno', () => go('/backup'))]
+dmin/server.lua'), btn('📥 Скачать', 'btn wa', () => go('/getfile ' + v('fp')))],
+    [inp('ef', 'Заменить строку...'), inp('er', 'На новую...'), btn('✏️', 'btno wa', () => go('/editfile ' + v('fp') + ' ||| ' + v('ef') + ' ||| ' + v('er')))],
+    [inp('rn', 'Имя ресурса...'), btn('🔁 Рестарт', 'btn wa', () => go('/r ' + v('rn')))],
+    [btn('📟 Консоль', 'btno', () => go('/console')), btn('💾 Бэкап', 'btno', () => go('/backup'))]
 ]);
 
 panes.forEach(x => app.append(x.p));
