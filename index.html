@@ -1,144 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Second Life Admin</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
-body{background:#070709;color:#fff;padding:15px;padding-bottom:50px}
-@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.8)}}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffe885;animation:p 3.2s infinite;margin-right:7px}
-.ban{border-radius:26px;border:1px solid rgba(245,184,46,.35);padding:18px;margin-bottom:15px;background:radial-gradient(circle at 90% 15%,rgba(245,184,46,.35),#0d0b08 70%)}
-.pill{display:inline-flex;align-items:center;background:rgba(0,0,0,.7);border:1px solid rgba(245,184,46,.35);padding:4px 12px;border-radius:999px;font-size:11px;font-weight:800;color:#ffe885;margin-bottom:8px}
-h1{font-size:22px;font-weight:900;color:#ffe885}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
-.tab{padding:10px 15px;border-radius:999px;border:1px solid rgba(245,184,46,.35);background:#14110c;color:#ffe885;font-size:12px;font-weight:800;white-space:nowrap}
-.tab.on{background:linear-gradient(135deg,#ffe885,#f5b82e);color:#140e00;border:none}
-.box{background:rgba(20,17,12,.95);border:1px solid rgba(245,184,46,.35);border-radius:24px;padding:15px;margin-bottom:11px}
-.ttl{font-size:14px;font-weight:800;margin-bottom:8px;display:flex;align-items:center}
-.row{display:flex;gap:8px;margin-top:8px}
-input,select{flex:1;min-width:0;background:#070709;border:1px solid rgba(245,184,46,.35);border-radius:999px;padding:10px 14px;color:#fff;font-size:13px;outline:none}
-.btn{flex:1;padding:11px 14px;border:none;border-radius:999px;font-weight:800;font-size:12px;color:#140e00;background:linear-gradient(135deg,#ffe885,#f5b82e);cursor:pointer}
-.btno{flex:1;padding:10px 12px;border-radius:999px;border:1px solid #f5b82e;background:rgba(245,184,46,.1);color:#ffe885;font-weight:700;font-size:12px;cursor:pointer}
-.btnr{flex:1;padding:11px 14px;border:none;border-radius:999px;font-weight:800;font-size:12px;color:#fff;background:#d92338;cursor:pointer}
-.wa{flex:none;width:auto;padding:10px 16px}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ffe885;color:#000;font-weight:800;padding:10px 22px;border-radius:999px;font-size:13px;display:none;z-index:99}
+body{background:#070709;color:#fff;padding:14px;padding-bottom:44px}
+.ban{border-radius:24px;border:1px solid #f5b82e55;padding:18px;margin-bottom:14px;background:radial-gradient(circle at 90% 15%,#f5b82e44,#0d0b08 70%)}
+h1{font-size:21px;font-weight:900;color:#ffe885}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px}
+.tab{padding:9px 14px;border-radius:99px;border:1px solid #f5b82e55;background:#14110c;color:#ffe885;font-size:12px;font-weight:800;white-space:nowrap}
+.tab.on{background:#f5b82e;color:#140e00;border:none}
+.pane{display:none}.pane.on{display:block}
+.box{background:#14110c;border:1px solid #f5b82e44;border-radius:22px;padding:14px;margin-bottom:10px}
+.ttl{font-size:14px;font-weight:800;color:#ffe885;margin-bottom:8px}
+.row{display:flex;gap:7px;margin-top:8px}
+input,select{flex:1;min-width:0;background:#070709;border:1px solid #f5b82e55;border-radius:99px;padding:10px 13px;color:#fff;font-size:13px;outline:none}
+button{flex:1;padding:10px 12px;border:none;border-radius:99px;font-weight:800;font-size:12px;color:#140e00;background:#f5b82e;cursor:pointer}
+.o{border:1px solid #f5b82e;background:#f5b82e1a;color:#ffe885}
+.r{background:#d92338;color:#fff}
+.wa{flex:none;width:auto;padding:10px 15px}
+#t{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#ffe885;color:#000;font-weight:800;padding:10px 20px;border-radius:99px;font-size:13px;display:none}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="toast"></div>
+
+<div class="ban"><h1>SECOND LIFE • ПАНЕЛЬ</h1></div>
+
+<div class="tabs">
+ <button class="tab on" onclick="st(0,this)"> Игроки</button>
+ <button class="tab" onclick="st(1,this)"> Права и Валюта</button>
+ <button class="tab" onclick="st(2,this)"> Камеры и Авто</button>
+ <button class="tab" onclick="st(3,this)"> Сервер</button>
+</div>
+
+<div class="pane on">
+ <div class="box">
+ <div class="ttl"> Досье и Логи игрока</div>
+ <div class="row"><input id="pq" placeholder="Ник, логин, Serial или IP..."><button class="wa" onclick="go('/player '+v('pq'))">Досье</button></div>
+ <div class="row"><button class="o" onclick="go('/nickhistory '+v('pq'))"> Ники</button><button class="o" onclick="go('/kills '+v('pq'))"> Убийства</button></div>
+ </div>
+ <div class="box">
+ <div class="ttl"> Входы и выходы</div>
+ <div class="row"><input id="lq" placeholder="Фильтр или пусто..."><button class="wa" onclick="go(v('lq')?'/logs '+v('lq'):'/logs')">Показать</button></div>
+ </div>
+ <div class="box">
+ <div class="ttl"> Чат и Кланы</div>
+ <div class="row"><input id="cq" placeholder="Ник или логин..."><button class="wa" onclick="go('/chat '+v('cq'))">Чат</button></div>
+ <div class="row"><input id="clq" placeholder="Клан..."><button class="wa" onclick="go(v('clq')?'/clan '+v('clq'):'/clan')">Клан</button><button class="o wa" onclick="go('/clan')">Все</button></div>
+ </div>
+ <div class="box">
+ <div class="row"><button onclick="go('/online')"> Онлайн</button><button class="o" onclick="go('/stats')"> Статистика</button></div>
+ </div>
+</div>
+
+<div class="pane">
+ <div class="box">
+ <div class="ttl"> Выдача админки (ACL)</div>
+ <div class="row"><input id="aclL" placeholder="Логин аккаунта..."></div>
+ <div class="row">
+ <select id="aclG">
+ <option value="pomoshnik">Помощник</option>
+ <option value="administrator">Админ</option>
+ <option value="zam_sozdatelia">Зам. Создателя</option>
+ <option value="Everyone">Снять права</option>
+ </select>
+ <button class="wa" onclick="go('/setrole '+v('aclL')+' '+v('aclG'))">Выдать</button>
+ </div>
+ <div class="row"><button class="o" onclick="go('/admins')"> Список админов</button></div>
+ </div>
+ <div class="box">
+ <div class="ttl"> Деньги и Донат</div>
+ <div class="row"><input id="curT" placeholder="Логин или ник..."><input id="curA" placeholder="Сумма..."></div>
+ <div class="row"><button onclick="go('/givemoney '+v('curT')+' '+v('curA'))">+ Деньги</button><button onclick="go('/givedonate '+v('curT')+' '+v('curA'))">+ Донат</button></div>
+ <div class="row"><button class="o" onclick="go('/takemoney '+v('curT')+' '+v('curA'))">- Деньги</button><button class="o" onclick="go('/takedonate '+v('curT')+' '+v('curA'))">- Донат</button></div>
+ </div>
+ <div class="box">
+ <div class="ttl"> Наказания</div>
+ <div class="row"><input id="modT" placeholder="Логин или ник..."></div>
+ <div class="row">
+ <button class="o" onclick="go('/mute '+v('modT'))"> Мут</button>
+ <button class="o" onclick="go('/freeze '+v('modT'))"> Фриз</button>
+ <button onclick="go('/kick '+v('modT'))"> Кик</button>
+ <button class="r" onclick="go('/ban '+v('modT')+' 1440 Бан')"> Бан</button>
+ </div>
+ <div class="row"><button class="r" onclick="go('/banlist')"> Список банов</button></div>
+ </div>
+</div>
+
+<div class="pane">
+ <div class="box">
+ <div class="ttl"> Камеры и Авто</div>
+ <div class="row"><input id="camT" placeholder="Логин, ник или ID..."></div>
+ <div class="row"><button class="o" onclick="go('/screen '+v('camT'))"> Скрин</button><button onclick="go('/cam360 '+v('camT'))"> 360°</button><button class="o" onclick="go('/watch '+v('camT'))"> Стрим</button></div>
+ <div class="row"><button class="o" onclick="go('/cars '+v('camT'))"> Авто</button><button class="o" onclick="go('/fixcar '+v('camT'))"> Починить</button><button class="r" onclick="go('/delcar '+v('camT'))"> Удалить</button></div>
+ </div>
+ <div class="box">
+ <div class="ttl"> Дрон-камера</div>
+ <div class="row"><button class="o" onclick="go('/drone center')"> Центр</button><button class="o" onclick="go('/drone auto')"> Автосалон</button></div>
+ <div class="row"><button class="o" onclick="go('/drone bu')"> Б/У Рынок</button><button class="o" onclick="go('/drone drift')"> Дрифт</button></div>
+ <div class="row"><button onclick="go('/screenall')"> Фото всех</button><button class="o wa" onclick="go('/stopwatch')"> Стоп</button></div>
+ </div>
+</div>
+
+<div class="pane">
+ <div class="box">
+ <div class="ttl"> Сообщения и Режимы</div>
+ <div class="row"><input id="sayT" placeholder="В общий чат..."><button class="wa" onclick="go('/say '+v('sayT'))">Всем</button></div>
+ <div class="row"><input id="pmL" placeholder="Логин..."><input id="pmT" placeholder="В ЛС..."><button class="o wa" onclick="go('/pm '+v('pmL')+' '+v('pmT'))">В ЛС</button></div>
+ <div class="row"><button class="r" onclick="go('/lock')"> Техработы</button><button onclick="go('/unlock')"> Открыть</button></div>
+ <div class="row"><button class="o" onclick="go('/quiet')"> Тихий</button><button class="o" onclick="go('/clearchat')"> Очистить чат</button></div>
+ </div>
+ <div class="box">
+ <div class="ttl"> Файлы и Консоль</div>
+ <div class="row"><input id="fp" value="tg_admin/server.lua"><button class="wa" onclick="go('/getfile '+v('fp'))"> Скачать</button></div>
+ <div class="row"><input id="ef" placeholder="Заменить..."><input id="er" placeholder="На новое..."><button class="o wa" onclick="go('/editfile '+v('fp')+' ||| '+v('ef')+' ||| '+v('er'))"> </button></div>
+ <div class="row"><input id="rn" placeholder="Ресурс..."><button class="wa" onclick="go('/r '+v('rn'))"> Рестарт</button></div>
+ <div class="row"><button class="o" onclick="go('/console')"> Консоль</button><button class="o" onclick="go('/backup')"> Бэкап</button></div>
+ </div>
+</div>
+
+<div id="t"></div>
 <script>
-const SENDER_TOKEN = "9049125071:AAHbeNBHBrzfJhXLHM2ZJhGtsHzpTVVaWI4";
+const TOKEN = "9049125071:AAHbeNBHBrzfJhXLHM2ZJhGtsHzpTVVaWI4";
 const CHAT = "-5236598269";
-
-const el = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.innerText = txt; return e; };
-const inp = (id, ph, val) => { const i = el('input'); i.id = id; i.placeholder = ph || ''; if(val) i.value = val; return i; };
-const btn = (txt, cls, fn) => { const b = el('button', cls, txt); b.onclick = fn; return b; };
 const v = id => document.getElementById(id).value.trim();
-
-function toast(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
+function st(n, b) {
+ document.querySelectorAll('.pane').forEach((p, i) => p.classList.toggle('on', i === n));
+ document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+ b.classList.add('on');
+}
 function go(cmd) {
-    fetch('https://' + 'api.telegram.org' + '/bot' + SENDER_TOKEN + '/sendMessage', {
-        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({chat_id: CHAT, text: cmd})
-    }).then(r => r.json()).then(d => toast(d.ok ? '✨ Отправлено: ' + cmd : '⚠️ ' + d.description)).catch(() => toast('❌ Ошибка'));
+ fetch('https://' + 'api.telegram.org' + '/bot' + TOKEN + '/sendMessage', {
+ method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({chat_id: CHAT, text: cmd})
+ }).then(r => r.json()).then(d => {
+ const t = document.getElementById('t'); t.innerText = d.ok ? ' ' + cmd : ' ' + d.description; t.style.display = 'block';
+ setTimeout(() => t.style.display = 'none', 2000);
+ });
 }
-
-const app = document.getElementById('app');
-const ban = el('div', 'ban');
-const pill = el('div', 'pill'); pill.append(el('span', 'dot'), 'SECOND LIFE • GOLD RADAR v12');
-ban.append(pill, el('h1', '', 'ЦЕНТР УПРАВЛЕНИЯ'));
-app.append(ban);
-
-const tabsBar = el('div', 'tabs');
-const panes = [];
-function addTab(name, active) {
-    const p = el('div'); p.style.display = active ? 'block' : 'none';
-    const b = btn(name, 'tab' + (active ? ' on' : ''), () => {
-        panes.forEach(x => { x.p.style.display = 'none'; x.b.className = 'tab'; });
-
-
-p.style.display = 'block'; b.className = 'tab on';
-    });
-    tabsBar.append(b); panes.push({p, b}); return p;
-}
-app.append(tabsBar);
-
-const box = (parent, title, rows) => {
-    const b = el('div', 'box');
-    const t = el('div', 'ttl'); t.append(el('span', 'dot'), title); b.append(t);
-    rows.forEach(items => { const r = el('div', 'row'); items.forEach(x => r.append(x)); b.append(r); });
-    parent.append(b);
-};
-
-const t1 = addTab('👤 Игроки', true);
-box(t1, 'Досье и история игрока', [
-    [inp('pq', 'Ник, логин, Serial или IP...'), btn('Досье', 'btn wa', () => go('/player ' + v('pq')))],
-    [btn('📝 История ников', 'btno', () => go('/nickhistory ' + v('pq'))), btn('🔫 Убийства', 'btno', () => go('/kills ' + v('pq')))]
-]);
-box(t1, 'Входы и выходы с сервера', [
-    [inp('lq', 'Ник, логин, IP или пусто...'), btn('Показать', 'btn wa', () => go(v('lq') ? '/logs ' + v('lq') : '/logs'))]
-]);
-box(t1, 'Сообщения в чате и Кланы', [
-    [inp('cq', 'Ник или логин для чата...'), btn('Чат', 'btn wa', () => go('/chat ' + v('cq')))],
-    [inp('clq', 'Название клана...'), btn('Клан', 'btn wa', () => go(v('clq') ? '/clan ' + v('clq') : '/clan')), btn('Все', 'btno wa', () => go('/clan'))]
-]);
-box(t1, 'Онлайн и Аналитика', [
-    [btn('👥 Кто онлайн', 'btn', () => go('/online')), btn('📊 Статистика 24ч', 'btno', () => go('/stats'))]
-]);
-
-const t2 = addTab('👑 Права и Валюта', false);
-const sel = el('select'); sel.id = 'aclG';
-[['pomoshnik','Помощник'],['administrator','Админ'],['zam_sozdatelia','Зам. Создателя'],['Everyone','Снять права']].forEach(o => {
-    const op = el('option', '', o); op.value = o; sel.append(op);
-});
-box(t2, 'Выдача админки (ACL)', [
-    [inp('aclL', 'Логин аккаунта игрока...')],
-    [sel, btn('Выдать', 'btn wa', () => go('/setrole ' + v('aclL') + ' ' + v('aclG')))],
-    [btn('🛡 Список всех админов', 'btno', () => go('/admins'))]
-]);
-box(t2, 'Деньги ($) и Донат', [
-    [inp('curT', 'Логин или ник...'), inp('curA', 'Сумма...')],
-    [btn('+ Деньги', 'btn', () => go('/givemoney ' + v('curT') + ' ' + v('curA'))), btn('+ Донат', 'btn', () => go('/givedonate ' + v('curT') + ' ' + v('curA')))],
-    [btn('- Деньги', 'btno', () => go('/takemoney ' + v('curT') + ' ' + v('curA'))), btn('- Донат', 'btno', () => go('/takedonate ' + v('curT') + ' ' + v('curA')))]
-]);
-box(t2, 'Наказания', [
-    [inp('modT', 'Логин или ник...')],
-    [btn('🔇 Мут', 'btno', () => go('/mute ' + v('modT'))), btn('❄️ Фриз', 'btno', () => go('/freeze ' + v('modT'))), btn('👢 Кик', 'btn', () => go('/kick ' + v('modT'))), btn('🔨 Бан', 'btnr', () => go('/ban ' + v('modT') + ' 1440 Бан'))],
-    [btn('🔨 Список банов', 'btnr', () => go('/banlist'))]
-]);
-
-const t3 = addTab('📸 Камеры и Авто', false);
-box(t3, 'Камеры и транспорт игрока', [
-    [inp('camT', 'Логин, ник или ID...')],
-    [btn('📸 Скрин', 'btno', () => go('/screen ' + v('camT'))), btn('🚁 360°', 'btn', () => go('/cam360 ' + v('camT'))), btn('👁 Стрим', 'btno', () => go('/watch ' + v('camT')))],
-    [btn('🚘 Авто', 'btno', () => go('/cars ' + v('camT'))), btn('🔧 Починить', 'btno', () => go('/fixcar ' + v('camT'))), btn('💥 Удалить', 'btnr', () => go('/delcar ' + v('camT')))]
-]);
-box(t3, 'Дрон-камера по локациям', [
-    [btn('🏛 Центр', 'btno', () => go('/drone center')), btn('🏎 Автосалон', 'btno', () => go('/drone auto'))],
-    [btn('🏪 Б/У Рынок', 'btno', () => go('/drone bu')), btn('🏁 Дрифт', 'btno', () => go('/drone drift'))],
-    [btn('📷 Фото всех', 'btn', () => go('/screenall')), btn('⏹ Стоп слежка', 'btno wa', () => go('/stopwatch'))]
-]);
-
-const t4 = addTab('⚙️ Сервер и Файлы', false);
-box(t4, 'Сообщения и Режимы', [
-    [inp('sayT', 'В общий чат...'), btn('Всем', 'btn wa', () => go('/say ' + v('sayT')))],
-    [inp('pmL', 'Логин...'), inp('pmT', 'В ЛС...'), btn('В ЛС', 'btno wa', () => go('/pm ' + v('pmL') + ' ' + v('pmT')))],
-    [btn('🚧 Техработы', 'btnr', () => go('/lock')), btn('🟢 Открыть', 'btn', () => go('/unlock'))],
-    [btn('🌙 Тихий режим', 'btno', () => go('/quiet')), btn('🧹 Очистить чат', 'btno', () => go('/clearchat'))]
-]);
-box(t4, 'Файлы, Консоль и Бэкап', [
-    [inp('fp', 'Путь...', 'tg_a
-
-
-dmin/server.lua'), btn('📥 Скачать', 'btn wa', () => go('/getfile ' + v('fp')))],
-    [inp('ef', 'Заменить строку...'), inp('er', 'На новую...'), btn('✏️', 'btno wa', () => go('/editfile ' + v('fp') + ' ||| ' + v('ef') + ' ||| ' + v('er')))],
-    [inp('rn', 'Имя ресурса...'), btn('🔁 Рестарт', 'btn wa', () => go('/r ' + v('rn')))],
-    [btn('📟 Консоль', 'btno', () => go('/console')), btn('💾 Бэкап', 'btno', () => go('/backup'))]
-]);
-
-panes.forEach(x => app.append(x.p));
 </script>
 </body>
 </html>
