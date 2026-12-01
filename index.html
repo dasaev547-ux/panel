@@ -3,104 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Second Life — Gold Panel</title>
+    <title>Second Life — Gold Admin v12</title>
     <script src="https://telegram.org"></script>
     <style>
-        :root { --bg: #08080a; --card: rgba(20,18,14,0.9); --gold-light: #ffe57f; --gold: #f5b82e; --border: rgba(245,184,46,0.3); }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
-        body { background: var(--bg); color: #fff; padding: 14px; padding-bottom: 40px; }
-        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); } }
-        .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); animation: pulse 3s infinite; }
-        .banner { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--border); min-height: 155px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 16px; background: #14110b; }
-        .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.48; }
-        .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, #08080a 95%); }
-        .z2 { position: relative; z-index: 2; }
-        .pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(0,0,0,0.7); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; color: var(--gold-light); margin-bottom: 8px; }
-        h1 { font-size: 22px; font-weight: 900; color: var(--gold-light); }
-        .sec { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--gold-light); text-transform: uppercase; margin: 16px 0 8px 6px; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .card, .box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 14px; }
-        .box { margin-bottom: 10px; }
-        .title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
-        .sub { font-size: 11px; color: #9e9689; margin-bottom: 12px; }
-        .btn { width: 100%; padding: 10px; border: none; border-radius: 999px; font-weight: 800; font-size: 12px; color: #140e00; background: linear-gradient(135deg, #ffe57f, #f5b82e); cursor: pointer; }
-        .btn-o { width: 100%; padding: 9px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(245,184,46,0.1); color: var(--gold-light); font-weight: 700; font-size: 12px; cursor: pointer; }
-        .btn-r { width: 100%; padding: 10px; border: none; border-radius: 999px; font-weight: 800; font-size: 12px; color: #fff; background: #e02840; cursor: pointer; }
-        .row { display: flex; gap: 8px; margin-top: 8px; }
-        input { flex: 1; min-width: 0; background: #08080a; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; color: #fff; font-size: 13px; outline: none; }
-        .w-auto { width: auto; padding: 9px 16px; }
-        #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--gold-light); color: #000; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 13px; display: none; z-index: 99; }
-    </style>
-</head>
-<body>
-    <div class="banner">
-        <img src="https://unsplash.com">
-        <div class="overlay"></div>
-        <div class="z2">
-            <div class="pill"><span class="dot"></span> SECOND LIFE • LIVE RADAR</div>
-            <h1>ПАНЕЛЬ УПРАВЛЕНИЯ</h1>
-        </div>
-    </div>
-
-    <div class="sec"><span class="dot"></span> Поиск по базе</div>
-    <div class="box">
-        <div class="title">🗂 Досье игрока</div>
-        <div class="row"><input id="pq" placeholder="ID или ник..."><button class="btn w-auto" onclick="go('/player '+val('pq'))">Найти</button></div>
-    </div>
-    <div class="box">
-        <div class="title">🏰 Поиск клана</div>
-        <div
-
-
-lass="row"><input id="cq" placeholder="Название..."><button class="btn w-auto" onclick="go(val('cq')?'/clan '+val('cq'):'/clan')">Найти</button><button class="btn-o w-auto" onclick="go('/clan')">Все</button></div>
-    </div>
-
-    <div class="sec"><span class="dot"></span> Игроки и Аналитика</div>
-    <div class="grid">
-        <div class="card"><div class="title">👥 Игроки</div><div class="sub">Онлайн, скрины, досье</div><button class="btn" onclick="go('/online')">Открыть</button></div>
-        <div class="card"><div class="title">📊 Статистика</div><div class="sub">Пик 24ч, рекорд, FPS</div><button class="btn-o" onclick="go('/stats')">Показать</button></div>
-        <div class="card"><div class="title">📈 График</div><div class="sub">Онлайн по часам</div><button class="btn-o" onclick="go('/graph')">Смотреть</button></div>
-        <div class="card"><div class="title">🏎 Топ скорости</div><div class="sub">Рекорды и авто</div><button class="btn-o" onclick="go('/speedtop')">Смотреть</button></div>
-    </div>
-
-    <div class="sec"><span class="dot"></span> Камеры и Слежка</div>
-    <div class="grid">
-        <div class="card"><div class="title">📹 Улица</div><div class="sub">Главная точка карты</div><button class="btn" onclick="go('/cam')">Снять</button></div>
-        <div class="card"><div class="title">📷 Фото всех</div><div class="sub">Все игроки онлайн</div><button class="btn-o" onclick="go('/screenall')">Снять</button></div>
-    </div>
-    <div class="box" style="margin-top:10px;">
-        <div class="title">🎯 Камера по ID</div>
-        <div class="row">
-            <input type="number" id="tid" value="1" style="max-width:70px;text-align:center;">
-            <button class="btn-o w-auto" onclick="go('/screen '+val('tid'))">📸 Скрин</button>
-            <button class="btn w-auto" onclick="go('/cam360 '+val('tid'))">🚁 360°</button>
-            <button class="btn-o w-auto" onclick="go('/watch '+val('tid'))">👁 Стрим</button>
-        </div>
-    </div>
-
-    <div class="sec"><span class="dot"></span> Управление</div>
-    <div class="grid">
-        <div class="card"><div class="title">🔨 Баны</div><div class="sub">Список и разбан</div><button class="btn-r" onclick="go('/banlist')">Открыть</button></div>
-        <div class="card"><div class="title">⏹ Стоп слежка</div><div class="sub">Остановить стрим</div><button class="btn-o" onclick="go('/stopwatch')">Стоп</button></div>
-    </div>
-    <div class="box" style="margin-top:10px;">
-        <div class="title">📢 Сообщение в чат</div>
-        <div class="row"><input id="say" placeholder="Текст..."><button class="btn w-auto" onclick="go('/say '+val('say'));document.getElementById('say').value=''">В чат</button></div>
-    </div>
-
-    <div id="toast"></div>
-    <script>
-        const tg = window.Telegram.WebApp; tg.expand();
-        const p = new URLSearchParams(window.location.search);
-        const TOKEN = p.get('t') || '';
-        const CHAT = p.get('c') || '';
-        const val = id => document.getElementById(id).value.trim();
-        function toast(m) { const t = document.getElementById('toast'); t.innerText = m; t.style.display = 'block'; setTimeout(()=>t.style.display='none', 2000); }
-        function go(cmd) {
-            if(!TOKEN || !CHAT) return toast('⚠️ Нет токена в ссылке!');
-            fetch('https://' + `api.telegram.org/bot${TOKEN}/sendMessage`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({chat_id: CHAT, text: cmd}) })
-            .then(()=>toast('✨ Отправлено: '+cmd)).catch(()=>toast('❌ Ошибка сети'));
+        :root {
+            --bg: #070709;
+            --card: rgba(20, 17, 12, 0.94);
+            --gold-light: #ffe885;
+            --gold: #f5b82e;
+            --gold-dark: #b87e0e;
+            --border: rgba(245, 184, 46, 0.34);
+            --glow: rgba(245, 184, 46, 0.22);
+            --muted: #9e9689;
         }
-    </script>
-</body>
-</html> c
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 20% 0%, rgba(245,184,46,0.14) 0%, transparent 45%), radial-gradient(circle at 80% 50%, rgba(184,126,14,0.08) 0%, transparent 50%);
+            color: #fff;
+            padding: 16px;
+            padding-bottom: 56px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px var(--gold); }
+            50% { opacity: 0.25; transform: scale(0.8); box-shadow: none; }
+        }
+        .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); animation: pulse 3.2s infinite ease-in-out; flex-shrink: 0; }
+
+        /* Премиум шапка */
+        .banner {
+            position: relative; border-radius: 28px; overflow: hidden; border: 1px solid var(--border);
+            min-height: 155px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end;
+            margin-bottom: 18px;
+            background: radial-gradient(circle at 90% 15%, rgba(245,184,46,0.38) 0%, rgba(22,17,10,0.96) 58%, #070709 100%);
+            box-shadow: 0 12px 34px rgba(0,0,0,0.75), 0 0 26px var(--glow);
+        }
+        .banner::after { content: "👑"; position: absolute; right: 20px; top: 16px; font-size: 56px; opacity: 0.22; filter: drop-shadow(0 0 15px var(--gold)); }
+        .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.68); border: 1px solid var(--border); padding: 5px 14px; border-radius: 999px; font-size: 11px; font-weight: 800; color: var(--gold-light); margin-bottom: 9px; width: fit-content; letter-spacing: 0.5px; }
+        h1 { font-size: 24px; font-weight: 900; background: linear-gradient(90deg, #fff 0%, #ffe885 70%, #f5b82e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .banner p { font-size: 12px; color: #bdb3a4; margin-top: 4px; }
+
+        /* Вкладки навигации (удобное большое меню) */
+        .tabs {
+            display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+            background: rgba(20,17,12,0.85); color: var(--gold-light); font-size: 12px; font-weight: 800;
+            white-space: nowrap; cursor: pointer; transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ffe885, #f5b82e); color: #140e00; border-color: transparent;
+            box-shadow: 0 4px 14px rgba(245,184,46,0.35);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .sec { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.9px; margin: 16px 0 10px 6px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+        .card, .box { background: var(--card); border: 1px solid var(--border); border-radius: 26px; padding: 16px; box-shadow: 0 8px 22px rgba(0,0,0,0.5); }
+        .box { margin-bottom: 12px; }
+        .title { font-size: 15px; font-weight:
+        n><span class="dot"></span></div>
+            <div class="sub">Кто заходил/выходил + поиск по нику, логину, Serial или IP</div>
+            <div class="row">
+                <input id="logq" placeholder="Фильтр (ник/логин/IP/Serial) или пусто...">
+                <button class="btn w-auto" onclick="go(val('logq')?'/logs '+val('logq'):'/logs')">Показать</button>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="title"><span>💬 Сообщения в чате</span><span class="dot"></span></div>
+            <div class="row">
+                <input id="chatq" placeholder="Ник или логин игрока...">
+                <button class="btn w-auto" onclick="sendInput('/chat ', 'chatq')">Найти чат</button>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="title"><span>🏰 Кланы сервера</span><span class="dot"></span></div>
+            <div class="row">
+                <input id="cq" placeholder="Название клана...">
+                <button class="btn w-auto" onclick="go(val('cq')?'/clan '+val('cq'):'/clan')">Найти</button>
+                <button class="btn-o w-auto" onclick="go('/clan')">Все</button>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card"><div class="title">👥 Онлайн</div><div class="sub">Игроки в сети + кнопки</div><button class="btn" onclick="go('/online')">Открыть</button></div>
+            <div class="card"><div class="title">📊 Статистика</div><div class="sub">Пик 24ч, рекорд, FPS</div><button class="btn-o" onclick="go('/stats')">Показать</button></div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 2: ВЫДАЧА АДМИНОК, ДЕНЕГ, ДОНАТА И НАКАЗАНИЯ -->
+    <div id="tabGive" class="tab-content">
+
+
+Выдача прав (ACL) по Логину
+
+👑 Управление админ-правами
+Укажи логин аккаунта и выбери группу прав
+
+Помощник (pomoshnik)
+Админ (administrator)
+Зам. Создателя (zam_sozdatelia)
+Игрок — Снять права (Everyone)
+
+Применить
+
+🛡 Список всех админов
+
+ Выдача и отбор валюты
+
+💰 Деньги ($) и Донат
+
++ Деньги ($)
++ Донат
+
+- Забрать ($)
+- Забрать Донат
+
+ Наказания по Логину / Нику
+
+⚖️ Быстрые меры к нарушителю
+
+🔇 Мут
+❄️ Фриз
+👢 Кик
+🔨 Бан
+
+🔨 Открыть список всех банов
+
+ Слежка и Транспорт игрока
+
+🎯 Камеры и авто по Логину / Нику
+
+📸 Скрин
+🚁 360°
+👁 Стрим
+
+🚘 Инфо об авто
+🔧 Починить
+💥 Удалить
+
+ Обзор локаций карты
+
+🚁 Дрон-камера по точкам
+
+🏛 Центр / Мэрия
+🏎 Автосалон
+
+🏪 Б/У Рынок
+🏁 Дрифт-трасса
+
+📷 Сделать фото всех игроков
+⏹ Стоп
+
+📈 ГрафикАктивность по часамСмотреть
+🏎 Топ скоростиРекорды трассСмотреть
+
+ Управление сервером и связью
+
+📢 Сообщения в игру
+
+Всем
+
+В ЛС
+
+🚧 ТехработыЗакрыть вход (кроме тебя)Закрыть
+🟢 Открыть входСнять пароль техработОткрыть
+🌙 Тихий режимСкрыть обычные входыВкл / Выкл
+🧹 Очистить чатУбрать спам на сервереОчистить
+ Файлы сервера, Консоль и Бэкап
+
+📁 Просмотр и Редактирование файлов
+Например: tg_admin/server.lua или clan_system/server.lua
+
+📥 Скачать
+
+✏️ Заменить
+
+🔁 Рестарт
+
+📟 Лог консоли
+💾 Бэкап баз и ACL
+
+// ВПИШИ СЮДА СВОЙ АКТУАЛЬНЫЙ ТОКЕН БОТА:
+const TOKEN = "9064589980:AAH4n1s070Apo8Ia1_Kqglx6gSkel3a7xS8";
+const CHAT = "-5236598269";
+const OWNER_TG_ID = 9053142175;
+const tg = window.Telegram.WebApp;
+tg.expand();
+if (tg.setHeaderColor) tg.setHeaderColor('#070709');
+if (tg.setBackgroundColor) tg.setBackgroundColor('#070709');
+if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id !== OWNER_TG_ID) {
+document.getElementById('lockScreen').style.display = 'flex';
+}
+function openTab(tabId, btn) {
+document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+document.getElementById(tabId).classList.add('active');
+btn.classList.add('active');
+if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+}
+const val = id => document.getElementById(id).value.trim();
+function toast(m) {
+const t = document.getElementById('toast');
+t.innerText = m;
+t.style.display = 'block';
+if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+setTimeout(() => { t.style.display = 'none'; }, 2300);
+}
+function go(cmd) {
+fetch('https://' + api.telegram.org/bot${TOKEN}/sendMessage, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ chat_id: CHAT, text: cmd })
+})
+.then(r => r.json())
+.then(d => {
+if (d.ok) toast('✨ Выполнено: ' + cmd);
+else toast('⚠️ Ошибка: ' + (d.description || 'проверь токен'));
+})
+.catch(() => toast('❌ Ошибка сети'));
+}
+function sendInput(prefix, inputId, clearAfter) {
+const v = val(inputId);
+if (!v) return toast('⚠️ Заполни поле!');
+go(prefix + v);
+if (clearAfter) document.getElementById(inputId).value = '';
+}
+function setAdminRole() {
+const login = val('aclLogin');
+const grp = val('aclGroup');
+if (!login) return toast('⚠️ Введи логин аккаунта!');
+go('/setrole ' + login + ' ' + grp);
+}
+function currencyAction(cmdPrefix) {
+const target = val('curTarget');
+const amount = val('curAmount');
+if (!target || !amount) return toast('⚠️ Введи логин и сумму!');
+go(cmdPrefix + ' ' + target + ' ' + amount);
+document.getElementById('curAmount').value = '';
+}
+function sendPM() {
+const p = val('pmLogin');
+const m = val('pmText');
+if (!p || !m) return toast('⚠️ Введи логин и текст!');
+go('/pm ' + p + ' ' + m);
+document.getElementById('pmText').value = '';
+}
+function editFileLine() {
+const path = val('filePath');
+const f = val('editFind');
+const r = val('editReplace');
+if (!path || !f) return toast('⚠️ Укажи путь и строку для замены!');
+go('/editfile ' + path + ' ||| ' + f + ' ||| ' + r);
+}
